@@ -18,3 +18,7 @@ class Project(Base):
     owner = relationship("User", back_populates="owned_projects")
     tasks = relationship("Task", back_populates="project")
     members = relationship("ProjectMember", back_populates="project")
+
+from app.models.user import User
+from app.models.task import Task
+from app.models.project_member import ProjectMember

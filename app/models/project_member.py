@@ -13,3 +13,6 @@ class ProjectMember(Base):
     # relationship
     project = relationship("Project", back_populates="members")
     user = relationship("User")
+
+from app.models.project import Project
+from app.models.user import User

@@ -19,3 +19,6 @@ class Task(Base):
     # relationships
     project = relationship("Project", back_populates="tasks")
     assignee = relationship("User", back_populates="tasks")
+
+from app.models.project import Project
+from app.models.user import User

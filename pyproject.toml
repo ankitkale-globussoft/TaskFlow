@@ -5,11 +5,18 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "aiosqlite>=0.22.1",
-    "alembic>=1.18.1",
-    "asyncpg>=0.31.0",
     "fastapi>=0.128.0",
-    "python-dotenv>=1.2.1",
     "sqlalchemy>=2.0.45",
     "uvicorn[standard]>=0.40.0",
+
+    # 🔐 AUTH (LOCKED)
+    "passlib==1.7.4",
+    "bcrypt==4.0.1",
+
+    "python-jose>=3.5.0",
+    "python-dotenv>=1.2.1",
+    "email-validator>=2.3.0",
+    "alembic>=1.18.1",
+    "asyncpg>=0.31.0",
+    "aiosqlite>=0.22.1",
 ]

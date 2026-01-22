@@ -15,3 +15,6 @@ class User(Base):
     # relationships
     owned_projects = relationship("Project", back_populates="owner")
     tasks = relationship("Task", back_populates="assignee")
+
+from app.models.project import Project
+from app.models.task import Task
