@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.dependencies.auth import get_current_user
+from app.dependencies.admin_only import get_current_admin
 
 from fastapi.security import OAuth2PasswordRequestForm
 
@@ -16,7 +17,7 @@ from app.services.auth_service import (
 router = APIRouter(prefix='/auth', tags=["Auth"])
 
 @router.get("/test")
-def test(user=Depends(get_current_user)):
+def test(user=Depends(get_current_admin)):
     return { "id": user.id, "email": user.email }
 
 @router.post("/register", status_code=201)
@@ -25,9 +26,9 @@ async def register(data: UserRegister, db: AsyncSession = Depends(get_db)):
     return {"message": "User register successfully", "id": user.id}
 
 @router.post("/login", response_model=TokenResponse)
-async def login(data: UserLogin, db: AsyncSession = Depends(get_db)):
-    print("hii")
-    user = await authenticate_user(db, data.email, data.password)
+async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_db)):
+
+    user = await authenticate_user(db, form_data.username, form_data.password)
 
     if not user:
         raise HTTPException(
